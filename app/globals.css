@@ -244,3 +244,28 @@ img { max-width: 100%; display: block; }
 }
 
 :focus-visible { outline: 3px solid var(--utama); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- halaman teks panjang ---------- */
+.prosa { max-width: 720px; padding: 44px 0 20px; }
+.prosa h1 { font-size: clamp(30px, 5vw, 42px); margin-bottom: 10px; }
+.prosa .tarikh { color: var(--dakwat-3); font-size: 14px; margin-bottom: 34px; }
+.prosa h2 { font-size: 21px; margin: 34px 0 10px; }
+.prosa p { color: var(--dakwat-2); margin-bottom: 13px; font-size: 16px; }
+.prosa ul { margin: 0 0 15px 20px; color: var(--dakwat-2); }
+.prosa li { margin-bottom: 7px; }
+.prosa a { color: var(--utama); text-decoration: underline; }
+.prosa strong { color: var(--dakwat); }
+.prosa .amaran {
+  background: var(--utama-lembut); border: 1px solid #FFD4C6;
+  padding: 15px 18px; border-radius: 12px; margin-bottom: 30px; font-size: 15px;
+}
+.prosa .balik { display: inline-block; margin-top: 36px; font-weight: 600; }
+
+/* ---------- penukar bahasa ---------- */
+.tukar-bahasa {
+  border: 1.5px solid var(--garis); border-radius: 8px;
+  padding: 4px 11px !important; font-size: 13px !important;
+  font-weight: 700 !important; letter-spacing: .04em; color: var(--dakwat-2);
+}
+.tukar-bahasa:hover { border-color: var(--utama); color: var(--utama); }
+@media (max-width: 860px) { .nav-pautan.buka .tukar-bahasa { align-self: flex-start; margin-top: 8px; } }

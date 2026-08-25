@@ -181,3 +181,47 @@ export const JEJAK = {
   metaPixel: "",    // [GANTI] contoh: "1234567890"
   tiktok: "",       // [GANTI]
 };
+
+/* ---------------------------------------------------------------------------
+   LABEL ANTARA MUKA — supaya kedua-dua bahasa mempunyai bentuk yang sama.
+   ------------------------------------------------------------------------ */
+export const UI = {
+  nav: [
+    { h: "#servis", t: "Servis" },
+    { h: "#proses", t: "Cara ia berfungsi" },
+    { h: "#harga",  t: "Harga" },
+    { h: "#soalan", t: "Soalan lazim" },
+  ],
+  servisEyebrow: "Apa yang kami buat",
+  servisTajuk: "Satu firma untuk semua urusan statutori anda",
+  servisSub: "Daripada pendaftaran hari pertama sehingga pemfailan tahunan. Yuran tetap, tiada caj tersembunyi.",
+  prosesEyebrow: "Cara ia berfungsi",
+  prosesTajuk: "Empat langkah, tiga hari, tanpa perlu ke pejabat",
+  prosesSub: "Semua urusan melalui WhatsApp. Anda tidak perlu bercuti untuk daftar syarikat.",
+  hargaEyebrow: "Harga",
+  hargaTajuk: "Yuran tetap. Anda tahu berapa nak bayar sebelum mula.",
+  hargaSub: "Semua harga belum termasuk yuran SSM dan SST jika berkenaan.",
+  hargaNota: "Tidak pasti pakej mana yang sesuai? WhatsApp kami dan kami beri pandangan jujur berdasarkan saiz dan jenis perniagaan anda \u2014 walaupun jawapannya anda belum perlukan Sdn. Bhd.",
+  testiEyebrow: "Kata pelanggan",
+  testiTajuk: "Perniagaan sebenar, orang sebenar",
+  soalanEyebrow: "Soalan lazim",
+  soalanTajuk: "Perkara yang orang selalu tanya",
+  ajakanTajuk: "Sedia untuk mula?",
+  ajakanSub: "WhatsApp kami nama syarikat yang anda mahu. Kami semak ketersediaannya di SSM pada hari yang sama, percuma.",
+  ajakanCta: "Semak nama saya",
+  kakiServis: "Servis",
+  kakiHubungi: "Hubungi",
+  kakiPrivasi: "Dasar Privasi",
+  kakiTerma: "Terma Perkhidmatan",
+  hakCipta: "Hak cipta terpelihara.",
+  noPendaftaran: "No. Pendaftaran:",
+  balik: "\u2190 Kembali ke laman utama",
+};
+
+export const WASAP = {
+  am:     "Hai, saya nak tanya pasal pendaftaran syarikat.",
+  daftar: "Hai, saya nak daftar Sdn. Bhd. Boleh terangkan proses dan harga?",
+  nama:   "Hai, saya nak semak nama syarikat. Nama yang saya mahu ialah:",
+  // {pakej} digantikan dengan nama pakej semasa dipapar.
+  pakej:  "Hai, saya berminat dengan pakej {pakej}. Boleh terangkan lanjut?",
+};

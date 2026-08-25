@@ -1,13 +1,17 @@
 "use client";
 
-import { SYARIKAT, HERO, BUKTI, SERVIS, PROSES, PAKEJ, TESTIMONI, SOALAN }
-  from "@/data/kandungan";
 import { rekod, pautanWasap } from "./Jejak";
 
-const wasap = (mesej) => pautanWasap(SYARIKAT.whatsapp, mesej);
+/* Setiap seksyen menerima objek kandungan `k`. Kandungan BM dan EN
+   mempunyai bentuk yang sama, jadi komponen yang sama melayani kedua-duanya.
+   Untuk menambah bahasa ketiga, salin data/en.js dan terjemahkannya —
+   tiada komponen perlu disentuh. */
+
+const wa = (k, mesej) => pautanWasap(k.SYARIKAT.whatsapp, mesej);
 
 /* ========================== HERO ========================== */
-export function Hero() {
+export function Hero({ k, bahasa }) {
+  const { HERO, BUKTI, WASAP } = k;
   return (
     <header className="hero">
       <div className="bekas">
@@ -17,14 +21,13 @@ export function Hero() {
 
         <div className="hero-btn">
           <a
-            href={wasap("Hai, saya nak daftar Sdn. Bhd. Boleh terangkan proses dan harga?")}
-            className="btn btn-wasap"
+            href={wa(k, WASAP.daftar)} className="btn btn-wasap"
             target="_blank" rel="noopener noreferrer"
-            onClick={() => rekod("hubungi_wasap", { lokasi: "hero" })}
+            onClick={() => rekod("hubungi_wasap", { lokasi: "hero", bahasa })}
           >
             {HERO.cta}
           </a>
-          <a href="#harga" className="btn btn-garis" onClick={() => rekod("lihat_harga")}>
+          <a href="#harga" className="btn btn-garis" onClick={() => rekod("lihat_harga", { bahasa })}>
             {HERO.ctaKedua}
           </a>
         </div>
@@ -33,10 +36,7 @@ export function Hero() {
 
         <div className="bukti">
           {BUKTI.map((b) => (
-            <div key={b.label}>
-              <b>{b.angka}</b>
-              <span>{b.label}</span>
-            </div>
+            <div key={b.label}><b>{b.angka}</b><span>{b.label}</span></div>
           ))}
         </div>
       </div>
@@ -45,20 +45,20 @@ export function Hero() {
 }
 
 /* ========================== SERVIS ========================== */
-export function Servis() {
+export function Servis({ k }) {
+  const { SERVIS, UI } = k;
   return (
     <section className="seksyen seksyen-lembut" id="servis">
       <div className="bekas">
         <div className="kepala">
-          <p className="eyebrow">Apa yang kami buat</p>
-          <h2>Satu firma untuk semua urusan statutori anda</h2>
-          <p>Daripada pendaftaran hari pertama sehingga pemfailan tahunan. Yuran tetap, tiada caj tersembunyi.</p>
+          <p className="eyebrow">{UI.servisEyebrow}</p>
+          <h2>{UI.servisTajuk}</h2>
+          <p>{UI.servisSub}</p>
         </div>
-
         <div className="grid-3">
           {SERVIS.map((s) => (
             <article className="kad" key={s.nama}>
-              {s.popular && <span className="tag-popular">Paling diminta</span>}
+              {s.popular && <span className="tag-popular">★</span>}
               <span className="ikon" aria-hidden="true">{s.ikon}</span>
               <h3>{s.nama}</h3>
               <p>{s.huraian}</p>
@@ -72,16 +72,16 @@ export function Servis() {
 }
 
 /* ========================== PROSES ========================== */
-export function Proses() {
+export function Proses({ k }) {
+  const { PROSES, UI } = k;
   return (
     <section className="seksyen" id="proses">
       <div className="bekas">
         <div className="kepala">
-          <p className="eyebrow">Cara ia berfungsi</p>
-          <h2>Empat langkah, tiga hari, tanpa perlu ke pejabat</h2>
-          <p>Semua urusan melalui WhatsApp. Anda tidak perlu bercuti untuk daftar syarikat.</p>
+          <p className="eyebrow">{UI.prosesEyebrow}</p>
+          <h2>{UI.prosesTajuk}</h2>
+          <p>{UI.prosesSub}</p>
         </div>
-
         <div className="proses">
           {PROSES.map((p) => (
             <div className="langkah" key={p.no}>
@@ -97,34 +97,31 @@ export function Proses() {
 }
 
 /* ========================== PAKEJ ========================== */
-export function Harga() {
+export function Harga({ k, bahasa }) {
+  const { PAKEJ, UI, WASAP } = k;
   return (
     <section className="seksyen seksyen-lembut" id="harga">
       <div className="bekas">
         <div className="kepala">
-          <p className="eyebrow">Harga</p>
-          <h2>Yuran tetap. Anda tahu berapa nak bayar sebelum mula.</h2>
-          <p>Semua harga belum termasuk yuran SSM dan SST jika berkenaan.</p>
+          <p className="eyebrow">{UI.hargaEyebrow}</p>
+          <h2>{UI.hargaTajuk}</h2>
+          <p>{UI.hargaSub}</p>
         </div>
 
         <div className="pakej">
           {PAKEJ.map((p) => (
             <div className={`pelan ${p.popular ? "pelan-popular" : ""}`} key={p.nama}>
-              {p.popular && <span className="tag-popular">Paling popular</span>}
+              {p.popular && <span className="tag-popular">★</span>}
               <h3>{p.nama}</h3>
               <p className="untuk">{p.untuk}</p>
               <div className="nilai"><small>RM</small> {p.harga}</div>
               <p className="unit">{p.unit}</p>
-
-              <ul>
-                {p.isi.map((i) => <li key={i}>{i}</li>)}
-              </ul>
-
+              <ul>{p.isi.map((i) => <li key={i}>{i}</li>)}</ul>
               <a
-                href={wasap(`Hai, saya berminat dengan pakej ${p.nama}. Boleh terangkan lanjut?`)}
+                href={wa(k, WASAP.pakej.replace("{pakej}", p.nama))}
                 className={`btn btn-blok ${p.popular ? "btn-utama" : "btn-garis"}`}
                 target="_blank" rel="noopener noreferrer"
-                onClick={() => rekod("hubungi_wasap", { lokasi: "harga", pakej: p.nama })}
+                onClick={() => rekod("hubungi_wasap", { lokasi: "harga", pakej: p.nama, bahasa })}
               >
                 {p.cta}
               </a>
@@ -132,29 +129,26 @@ export function Harga() {
           ))}
         </div>
 
-        <p style={{ marginTop: 26, color: "var(--dakwat-2)", fontSize: 15 }}>
-          Tidak pasti pakej mana yang sesuai? WhatsApp kami dan kami beri pandangan jujur berdasarkan
-          saiz dan jenis perniagaan anda — walaupun jawapannya anda belum perlukan Sdn. Bhd.
-        </p>
+        <p style={{ marginTop: 26, color: "var(--dakwat-2)", fontSize: 15 }}>{UI.hargaNota}</p>
       </div>
     </section>
   );
 }
 
 /* ========================== TESTIMONI ========================== */
-export function Testimoni() {
+export function Testimoni({ k }) {
+  const { TESTIMONI, UI } = k;
   return (
     <section className="seksyen">
       <div className="bekas">
         <div className="kepala">
-          <p className="eyebrow">Kata pelanggan</p>
-          <h2>Perniagaan sebenar, orang sebenar</h2>
+          <p className="eyebrow">{UI.testiEyebrow}</p>
+          <h2>{UI.testiTajuk}</h2>
         </div>
-
         <div className="grid-3">
           {TESTIMONI.map((t) => (
             <blockquote className="testi" key={t.nama}>
-              <div className="bintang" aria-label="5 daripada 5 bintang">★★★★★</div>
+              <div className="bintang" aria-label="5/5">★★★★★</div>
               <p>{t.teks}</p>
               <b>{t.nama}</b>
               <span>{t.perniagaan}</span>
@@ -167,15 +161,15 @@ export function Testimoni() {
 }
 
 /* ========================== SOALAN LAZIM ========================== */
-export function Soalan() {
+export function Soalan({ k }) {
+  const { SOALAN, UI } = k;
   return (
     <section className="seksyen seksyen-lembut" id="soalan">
       <div className="bekas">
         <div className="kepala">
-          <p className="eyebrow">Soalan lazim</p>
-          <h2>Perkara yang orang selalu tanya</h2>
+          <p className="eyebrow">{UI.soalanEyebrow}</p>
+          <h2>{UI.soalanTajuk}</h2>
         </div>
-
         <div className="faq">
           {SOALAN.map((x, i) => (
             <details key={x.s} open={i === 0}>
@@ -190,29 +184,25 @@ export function Soalan() {
 }
 
 /* ========================== AJAKAN AKHIR ========================== */
-export function Ajakan() {
+export function Ajakan({ k, bahasa }) {
+  const { SYARIKAT, UI, WASAP } = k;
   return (
     <section className="seksyen">
       <div className="bekas">
         <div className="ajakan">
-          <h2>Sedia untuk mula?</h2>
-          <p>
-            WhatsApp kami nama syarikat yang anda mahu. Kami semak ketersediaannya di SSM
-            pada hari yang sama, percuma.
-          </p>
+          <h2>{UI.ajakanTajuk}</h2>
+          <p>{UI.ajakanSub}</p>
           <div className="btn-wrap">
             <a
-              href={wasap("Hai, saya nak semak nama syarikat. Nama yang saya mahu ialah:")}
-              className="btn btn-wasap"
+              href={wa(k, WASAP.nama)} className="btn btn-wasap"
               target="_blank" rel="noopener noreferrer"
-              onClick={() => rekod("hubungi_wasap", { lokasi: "ajakan" })}
+              onClick={() => rekod("hubungi_wasap", { lokasi: "ajakan", bahasa })}
             >
-              Semak nama saya
+              {UI.ajakanCta}
             </a>
             <a
-              href={`tel:${SYARIKAT.telefon}`}
-              className="btn btn-garis"
-              onClick={() => rekod("hubungi_telefon", { lokasi: "ajakan" })}
+              href={`tel:${SYARIKAT.telefon}`} className="btn btn-garis"
+              onClick={() => rekod("hubungi_telefon", { lokasi: "ajakan", bahasa })}
             >
               {SYARIKAT.telefonPapar}
             </a>
@@ -224,19 +214,32 @@ export function Ajakan() {
 }
 
 /* ========================== BUTANG TERAPUNG ========================== */
-export function WasapApung() {
+export function WasapApung({ k, bahasa }) {
   return (
     <a
-      href={wasap("Hai, saya nak tanya pasal pendaftaran syarikat.")}
-      className="wasap-apung"
-      target="_blank" rel="noopener noreferrer"
-      aria-label="WhatsApp kami"
-      onClick={() => rekod("hubungi_wasap", { lokasi: "apung" })}
+      href={wa(k, k.WASAP.am)} className="wasap-apung"
+      target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+      onClick={() => rekod("hubungi_wasap", { lokasi: "apung", bahasa })}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-1-2.2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4z"/>
         <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/>
       </svg>
     </a>
+  );
+}
+
+/* ========================== SUSUNAN PENUH ========================== */
+export function Halaman({ k, bahasa }) {
+  return (
+    <main>
+      <Hero k={k} bahasa={bahasa} />
+      <Servis k={k} />
+      <Proses k={k} />
+      <Harga k={k} bahasa={bahasa} />
+      <Testimoni k={k} />
+      <Soalan k={k} />
+      <Ajakan k={k} bahasa={bahasa} />
+    </main>
   );
 }

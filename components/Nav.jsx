@@ -1,30 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { SYARIKAT } from "@/data/kandungan";
 import { rekod, pautanWasap } from "./Jejak";
 
-const PAUTAN = [
-  { h: "#servis", t: "Servis" },
-  { h: "#proses", t: "Cara ia berfungsi" },
-  { h: "#harga",  t: "Harga" },
-  { h: "#soalan", t: "Soalan lazim" },
-];
-
-export default function Nav() {
+export default function Nav({ k, bahasa = "ms" }) {
   const [buka, setBuka] = useState(false);
-
-  const wasap = pautanWasap(
-    SYARIKAT.whatsapp,
-    "Hai, saya nak tanya pasal pendaftaran syarikat.",
-  );
+  const { SYARIKAT, UI, WASAP } = k;
+  const asas = bahasa === "en" ? "/en" : "/";
+  const lain = bahasa === "en" ? "/"   : "/en";
 
   return (
     <nav className="nav">
       <div className="bekas nav-dalam">
-        <a href="#" className="jenama">
-          New<span>Biz</span>
-        </a>
+        <a href={asas} className="jenama">New<span>Biz</span></a>
 
         <button
           className="nav-toggle"
@@ -36,17 +24,19 @@ export default function Nav() {
         </button>
 
         <div className={`nav-pautan ${buka ? "buka" : ""}`}>
-          {PAUTAN.map((p) => (
+          {UI.nav.map((p) => (
             <a key={p.h} href={p.h} onClick={() => setBuka(false)}>{p.t}</a>
           ))}
+          <a href={lain} className="tukar-bahasa" hrefLang={bahasa === "en" ? "ms" : "en"}>
+            {bahasa === "en" ? "BM" : "EN"}
+          </a>
         </div>
 
         <a
-          href={wasap}
+          href={pautanWasap(SYARIKAT.whatsapp, WASAP.am)}
           className="btn btn-wasap"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => rekod("hubungi_wasap", { lokasi: "nav" })}
+          target="_blank" rel="noopener noreferrer"
+          onClick={() => rekod("hubungi_wasap", { lokasi: "nav", bahasa })}
         >
           WhatsApp
         </a>

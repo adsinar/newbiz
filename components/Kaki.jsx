@@ -1,7 +1,7 @@
-import { SYARIKAT } from "@/data/kandungan";
-
-export default function Kaki() {
+export default function Kaki({ k, bahasa = "ms" }) {
+  const { SYARIKAT, UI } = k;
   const tahun = new Date().getFullYear();
+  const en = bahasa === "en";
 
   return (
     <footer className="kaki">
@@ -10,19 +10,16 @@ export default function Kaki() {
           <div>
             <h4>{SYARIKAT.namaPenuh}</h4>
             <p>{SYARIKAT.tagline}</p>
-            <p style={{ marginTop: 10 }}>No. Pendaftaran: {SYARIKAT.ssm}</p>
+            <p style={{ marginTop: 10 }}>{UI.noPendaftaran} {SYARIKAT.ssm}</p>
           </div>
 
           <div>
-            <h4>Servis</h4>
-            <a href="#servis">Penubuhan Sdn. Bhd.</a>
-            <a href="#servis">Setiausaha syarikat</a>
-            <a href="#servis">Perakaunan &amp; cukai</a>
-            <a href="#harga">Harga</a>
+            <h4>{UI.kakiServis}</h4>
+            {UI.nav.map((p) => <a key={p.h} href={p.h}>{p.t}</a>)}
           </div>
 
           <div>
-            <h4>Hubungi</h4>
+            <h4>{UI.kakiHubungi}</h4>
             <a href={`tel:${SYARIKAT.telefon}`}>{SYARIKAT.telefonPapar}</a>
             <a href={`mailto:${SYARIKAT.emel}`}>{SYARIKAT.emel}</a>
             <p>{SYARIKAT.alamat}</p>
@@ -31,11 +28,11 @@ export default function Kaki() {
         </div>
 
         <div className="kaki-bawah">
-          <span>© {tahun} {SYARIKAT.namaPenuh}. Hak cipta terpelihara.</span>
+          <span>© {tahun} {SYARIKAT.namaPenuh}. {UI.hakCipta}</span>
           <span>
-            <a href="/privasi" style={{ display: "inline" }}>Dasar Privasi</a>
+            <a href={en ? "/en/privacy" : "/privasi"} style={{ display: "inline" }}>{UI.kakiPrivasi}</a>
             {" · "}
-            <a href="/terma" style={{ display: "inline" }}>Terma Perkhidmatan</a>
+            <a href={en ? "/en/terms" : "/terma"} style={{ display: "inline" }}>{UI.kakiTerma}</a>
           </span>
         </div>
       </div>
