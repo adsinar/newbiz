@@ -209,7 +209,7 @@ export function semakKepulanganBayaran() {
 export async function hantarPautanLogMasuk(email) {
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: window.location.origin },
+    options: { emailRedirectTo: window.location.origin + "/portal" },
   });
   if (error) throw new Error(error.message);
 }
